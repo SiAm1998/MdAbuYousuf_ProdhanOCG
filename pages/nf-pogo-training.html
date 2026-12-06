@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NF-POGO Centre of Excellence | Md Abu Yousuf Prodhan</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/css/style.css" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', var(--font-body); }
+
+        .project-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #0d3b5c 100%);
+            color: white;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.03" d="M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+
+        .project-hero-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .project-hero .back-link {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-hero .back-link:hover {
+            color: white;
+        }
+
+        .project-hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .project-hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        .project-hero-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .project-hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .project-hero-tags .tag-pill {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: white;
+        }
+
+        .project-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .project-section {
+            margin-bottom: 3rem;
+        }
+
+        .project-section h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .project-section p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            color: var(--text);
+        }
+
+        .project-section ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-section li {
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        /* Figure / Diagram Placeholder */
+        .figure-box {
+            background: var(--bg-light);
+            border: 2px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin: 1.5rem 0;
+            color: var(--text-light);
+        }
+
+        .figure-box i {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+            opacity: 0.5;
+        }
+
+        .figure-box p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .figure-caption {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        /* To use an actual image, replace the .figure-box div with:
+        <figure>
+            <img src="../assets/images/your-figure.jpg" alt="Description" style="width:100%; border-radius:8px;">
+            <figcaption class="figure-caption">Figure 1: Your caption here.</figcaption>
+        </figure>
+        */
+
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1.25rem;
+            border-radius: var(--radius);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .project-links-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .project-links-bar a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.25rem;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .project-links-bar a:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .project-nav {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid var(--border);
+        }
+
+        .project-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .project-nav a:hover {
+            color: var(--accent);
+        }
+
+        @media (max-width: 640px) {
+            .project-hero h1 { font-size: 1.75rem; }
+            .project-hero-meta { flex-direction: column; gap: 0.5rem; }
+        }
+    </style>
+<style>
+        /* PAGE-SPECIFIC STYLES: activity cards, navigation and photos */
+        .training-section { border: 1px solid var(--border); border-radius: 14px; padding: clamp(1rem, 3vw, 2rem); margin: 2rem 0; background: var(--bg, #fff); scroll-margin-top: 90px; }
+        .training-section h2 { margin-top: 0; }
+        .training-section h3 { color: var(--primary); margin: 1.5rem 0 .65rem; font-size: 1.15rem; }
+        .entry-meta { color: var(--text-light); font-size: .9rem; }
+        .page-contents { padding: 1.25rem; border: 1px solid var(--border); border-radius: 12px; margin: 1.5rem 0 2rem; background: var(--bg-light, #f8fafc); }
+        .page-contents ul { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; list-style: none; margin: .75rem 0 0; padding: 0; }
+        .page-contents a, .back-to-contents { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+        #about-training, #contents { scroll-margin-top: 90px; }
+        .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+        .photo-grid figure { margin: 0; min-width: 0; }
+        .photo-grid a { display: block; overflow: hidden; border-radius: 10px; }
+        .photo-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .3s ease; }
+        .photo-grid a:hover img { transform: scale(1.04); }
+        .featured-photo { margin: 1.5rem 0; }
+        .featured-photo img { display: block; width: 100%; height: auto; border-radius: 12px; }
+        .instrument-table { width: 100%; border-collapse: collapse; margin: 1rem 0; overflow-wrap: anywhere; }
+        .instrument-table th, .instrument-table td { padding: .85rem; border-bottom: 1px solid var(--border, #e2e8f0); text-align: left; vertical-align: top; }
+        .instrument-table th { width: 35%; background: var(--bg-light, #f8fafc); }
+        .project-nav { flex-wrap: wrap; gap: 1rem; }
+        @media (max-width: 900px) { .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 480px) { .photo-grid { grid-template-columns: 1fr; } .instrument-table th, .instrument-table td { padding: .55rem; font-size: .85rem; } .project-content { padding: 2rem 1rem; } }
+    </style>
+</head>
+<body>
+<!-- SITE NAVIGATION -->
+<nav class="navbar" id="navbar">
+ <div class="nav-container">
+  <a class="nav-logo" href="../index.html">
+   Yousuf's
+   <span>
+    academic portfolio
+   </span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+   <li>
+    <a href="../index.html">
+     Home
+    </a>
+   </li>
+   <li>
+    <a href="../index.html#ongoing-projects">
+     Ongoing Projects
+    </a>
+   </li>
+   <li>
+    <a href="nf-pogo-training.html">
+     NF-POGO Training
+    </a>
+   </li>
+   <li>
+    <a href="life-in-canada.html">
+     Life in Canada
+    </a>
+   </li>
+   <li>
+    <a href="../index.html#contact">
+     Contact
+    </a>
+   </li>
+  </ul>
+  <button aria-label="Toggle menu" class="mobile-toggle" onclick="toggleMenu()">
+   <i class="fas fa-bars">
+   </i>
+  </button>
+ </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<header class="project-hero">
+ <div class="project-hero-container">
+  <a class="back-link" href="../index.html#scholar-journey">
+   <i class="fas fa-arrow-left">
+   </i>
+   Back to portfolio
+  </a>
+  <h1>
+   NF-POGO Centre of Excellence
+  </h1>
+  <div class="project-hero-meta">
+   <span>
+    <i class="fas fa-calendar">
+    </i>
+    2026–2027
+   </span>
+   <span>
+    <i class="fas fa-location-dot">
+    </i>
+    Canada
+   </span>
+  </div>
+  <p>
+   Fieldwork, instruments and practical learning in observational oceanography.
+  </p>
+ </div>
+</header>
+
+    <main class="project-content">
+        <!-- PAGE CONTENTS: add a link here when adding a new section. -->
+        <nav class="page-contents" id="contents" aria-label="On this page">
+            <h2>On This Page</h2>
+            <ul>
+                <li><a href="#about-training">About the Training</a></li>
+                <li><a href="#auv">Autonomous Underwater Vehicle (AUV)</a></li>
+                <li><a href="#asv">Autonomous Surface Vehicle (ASV)</a></li>
+                <li><a href="#side-scan">Side-scan Sonar</a></li>
+                <li><a href="#multibeam">Multibeam Echosounder</a></li>
+                <li><a href="#workshops">Workshops &amp; Technical Learning</a></li>
+            </ul>
+        </nav>
+
+        <!-- ============================================================
+             SECTION 01: ABOUT THE TRAINING
+             Edit this section independently.
+             ============================================================ -->
+        <section class="project-section" id="about-training">
+            <h2>About the Training</h2>
+            <p>As an NF-POGO Centre of Excellence Scholar, I am developing practical skills in observational oceanography through training across Memorial University, the Hakai Institute and Dalhousie University. This page documents field activities, instruments and lessons learned throughout the programme.</p>
+            <p><a class="back-to-contents" href="#contents">Back to contents</a></p>
+        </section>
+
+        <!-- ============================================================
+             SECTION 02: AUTONOMOUS UNDERWATER VEHICLE (AUV)
+             Edit this section independently.
+             ============================================================ -->
+        <section id="auv" class="project-section training-section">
+            <h2>Autonomous Underwater Vehicle (AUV)</h2>
+            <p>Hands-on training with the SEABER MARVEL-SCAN Micro-AUV as part of the NF-POGO Centre of Excellence programme. Instructor : Bethany Randell, 
+Project Engineer, Centre for Applied Ocean Technology at the Fisheries and Marine Institute of Memorial University.</p>
+
+            <!-- Featured photograph (also included in the gallery below). -->
+            <figure class="featured-photo">
+                <img src="../assets/images/nf-pogo-training/AUV6.jpeg" alt="Hands-on training with the SEABER MARVEL-SCAN Micro-AUV" loading="lazy">
+                <figcaption class="figure-caption">Hands-on training with the SEABER MARVEL-SCAN Micro-AUV.</figcaption>
+            </figure>
+
+            <!-- Instrument overview -->
+            <h3>Instrument Overview</h3>
+            <p>The SEABER MARVEL-SCAN is a compact autonomous underwater vehicle designed for underwater survey applications. Equipped with side-scan sonar technology, it can follow planned underwater survey routes and collect acoustic information about the seabed without continuous manual control.</p>
+
+            <!-- Instrument details: add verified technical specifications here. -->
+            <h3>Instrument Details</h3>
+            <table class="instrument-table">
+                <tbody>
+                    <tr>
+                        <th scope="row">Manufacturer</th>
+                        <td>SEABER, France</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Model</th>
+                        <td>MARVEL-SCAN Micro-AUV</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Instrument Type</th>
+                        <td>Autonomous Underwater Vehicle</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Acoustic Equipment</th>
+                        <td>DeepVision Side-scan Sonar</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Instrument Owner</th>
+                        <td>Memorial University of Newfoundland</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Training Location</th>
+                        <td>The Launch, Holyrood, Newfoundland, Canada</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Working Principle</h3>
+            <p>The AUV follows a pre-programmed mission using its onboard navigation and propulsion systems. Its side-scan sonar transmits acoustic signals towards the seabed and records the returning echoes to produce images of underwater features.</p>
+
+            <h3>Scientific Applications</h3>
+            <ul>
+                <li>Seabed mapping and characterization</li>
+                <li>Marine habitat surveys</li>
+                <li>Underwater object detection</li>
+                <li>Acoustic imaging of seabed features</li>
+                <li>Autonomous marine data collection</li>
+            </ul>
+
+            <h3>My Practical Experience</h3>
+            <p>As part of the NF-POGO Centre of Excellence training at the Marine Institute, Memorial University of Newfoundland, I participated in hands-on training and field deployment of the SEABER MARVEL-SCAN Micro-AUV at The Launch, Holyrood.</p>
+            <p>The training provided practical exposure to autonomous underwater survey technology, mission preparation, instrument deployment and the application of acoustic sensors in marine research.</p>
+
+            <!-- PHOTO GALLERY: duplicate a figure to add a photo.
+                 Before publishing AUV9.jpeg, obscure asset identifiers, serial number and SSID. -->
+            <h3>Photo Gallery</h3>
+            <div class="photo-grid">
+                <figure>
+                    <a href="../assets/images/nf-pogo-training/AUV1.jpeg" target="_blank" rel="noopener">
+                        <img src="../assets/images/nf-pogo-training/AUV1.jpeg" alt="AUV training photograph 1" loading="lazy">
+                    </a>
+                </figure>
+                <figure>
+                    <a href="../assets/images/nf-pogo-training/AUV2.jpeg" target="_blank" rel="noopener">
+                        <img src="../assets/images/nf-pogo-training/AUV2.jpeg" alt="AUV training photograph 2" loading="lazy">
+                    </a>
+                </figure>
+                <figure>
+                    <a href="../assets/images/nf-pogo-training/AUV3.jpeg" target="_blank" rel="noopener">
+                        <img src="../assets/images/nf-pogo-training/AUV3.jpeg" alt="AUV training photograph 3" loading="lazy">
+                    </a>
+                </figure>
+                <figure>
+                    <a href="../assets/images/nf-pogo-training/AUV4.jpeg" target="_blank" rel="noopener">
+                        <img src="../assets/images/nf-pogo-training/AUV4.jpeg" alt="AUV training photograph 4" loading="lazy">
+                    </a>
+                </figure>
+                <figure>
+                    <a href="../assets/images/nf-pogo-training/AUV5.jpeg" target="_blank" rel="noopener">
+                        <img src="../assets/images/nf-pogo-training/AUV5.jpeg" alt="AUV training photograph 5" loading="lazy">
+                    </a>
+                </figure>
+                <figure>
+                    <a href="../assets/images/nf-pogo-training/AUV6.jpeg" target="_blank" rel="noopener">
+                        <img src="../assets/images/nf-pogo-training/AUV6.jpeg" alt="Hands-on AUV training" loading="lazy">
+                    </a>
+                </figure>
+                <figure>
+                    <a href="../assets/images/nf-pogo-training/AUV7.jpeg" target="_blank" rel="noopener">
+                        <img src="../assets/images/nf-pogo-training/AUV7.jpeg" alt="AUV training photograph 7" loading="lazy">
+                    </a>
+                </figure>
+                <figure>
+                    <a href="../assets/images/nf-pogo-training/AUV8.jpeg" target="_blank" rel="noopener">
+                        <img src="../assets/images/nf-pogo-training/AUV8.jpeg" alt="AUV training photograph 8" loading="lazy">
+                    </a>
+                </figure>
+                <figure>
+                    <a href="../assets/images/nf-pogo-training/AUV9.jpeg" target="_blank" rel="noopener">
+                        <img src="../assets/images/nf-pogo-training/AUV9.jpeg" alt="MARVEL-SCAN instrument identification" loading="lazy">
+                    </a>
+                </figure>
+                <figure>
+                    <a href="../assets/images/nf-pogo-training/AUV10.jpeg" target="_blank" rel="noopener">
+                        <img src="../assets/images/nf-pogo-training/AUV10.jpeg" alt="AUV training photograph 10" loading="lazy">
+                    </a>
+                </figure>
+                <figure>
+                    <a href="../assets/images/nf-pogo-training/AUV12.jpeg" target="_blank" rel="noopener">
+                        <img src="../assets/images/nf-pogo-training/AUV12.jpeg" alt="AUV training photograph 12" loading="lazy">
+                    </a>
+                </figure>
+            </div>
+            <p class="figure-caption">Photographs from the NF-POGO Centre of Excellence AUV training and field activities.</p>
+            <p><a href="https://www.seaber.fr/" target="_blank" rel="noopener">Visit the manufacturer's website</a></p>
+            <p><a class="back-to-contents" href="#contents">Back to contents</a></p>
+        </section>
+
+       <!-- ============================================================
+     SECTION 03: AUTONOMOUS SURFACE VEHICLE (ASV)
+     Edit this section independently.
+     ============================================================ -->
+
+<section id="asv" class="project-section training-section">
+
+    <h2>Autonomous Surface Vehicle (ASV)</h2>
+
+    <p>
+        Hands-on training, mission planning and field operation
+        of the EchoBoat-160 Autonomous Surface Vehicle (ASV)
+        as part of the NF-POGO Centre of Excellence programme.
+    </p>
+
+    <p class="entry-meta">
+        25 November 2026 | The Launch, Holyrood, Newfoundland, Canada
+    </p>
+
+    <!-- Featured Photograph -->
+
+    <figure>
+        <img
+            src="../assets/images/nf-pogo-training/ASV8.jpeg"
+            alt="EchoBoat-160 ASV field deployment at Holyrood"
+            loading="lazy"
+            style="width:100%; border-radius:12px;"
+        >
+        <figcaption class="figure-caption">
+            Field deployment and operation of the EchoBoat-160
+            ASV at The Launch, Holyrood.
+        </figcaption>
+    </figure>
+
+
+    <!-- Instrument Overview -->
+
+    <h3>Instrument Overview</h3>
+
+    <p>
+        The EchoBoat-160 is a compact, uncrewed surface vehicle
+        developed by Seafloor Systems for hydrographic surveys
+        and marine environmental observations. It can operate
+        through remote control or follow pre-programmed survey
+        routes.
+    </p>
+
+    <p>
+        The platform can carry different oceanographic and
+        hydrographic sensors depending on the survey objectives.
+        Its compact design makes it particularly useful for
+        surveys in shallow and nearshore waters.
+    </p>
+
+
+    <!-- Instrument Details -->
+
+    <h3>Instrument Details</h3>
+
+    <table class="instrument-table">
+        <tbody>
+
+            <tr>
+                <th scope="row">Manufacturer</th>
+                <td>Seafloor Systems, USA</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Model</th>
+                <td>EchoBoat-160</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Instrument Type</th>
+                <td>Autonomous Surface Vehicle (ASV)</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Operation Mode</th>
+                <td>Remote-controlled and autonomous</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Navigation System</th>
+                <td>GNSS-based navigation</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Primary Application</th>
+                <td>Hydrographic and environmental surveys</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Training Institution</th>
+                <td>
+                    Marine Institute, Memorial University
+                    of Newfoundland
+                </td>
+            </tr>
+
+            <tr>
+                <th scope="row">Training Location</th>
+                <td>
+                    The Launch, Holyrood, Newfoundland, Canada
+                </td>
+            </tr>
+
+            <tr>
+                <th scope="row">Training Date</th>
+                <td>25 November 2026</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Sea Conditions</th>
+                <td>Sea State 1</td>
+            </tr>
+
+        </tbody>
+    </table>
+
+
+    <!-- Working Principle -->
+
+    <h3>Working Principle</h3>
+
+    <p>
+        The EchoBoat-160 uses onboard navigation and propulsion
+        systems to follow predefined survey routes. Survey
+        waypoints are established during mission planning,
+        allowing the vehicle to navigate along selected paths.
+    </p>
+
+    <p>
+        The ASV can also be controlled remotely by an operator
+        from shore. Depending on its sensor configuration,
+        the platform can collect georeferenced hydrographic
+        and environmental data while travelling across
+        the water surface.
+    </p>
+
+
+    <!-- Scientific Applications -->
+
+    <h3>Scientific Applications</h3>
+
+    <ul>
+        <li>Hydrographic and bathymetric surveys</li>
+        <li>Shallow-water and coastal mapping</li>
+        <li>Seabed characterization</li>
+        <li>Marine environmental monitoring</li>
+        <li>Harbour and nearshore surveys</li>
+        <li>Autonomous oceanographic data collection</li>
+    </ul>
+
+
+    <!-- Mission Planning and Safety Assessment -->
+
+    <h3>Mission Planning and Safety Assessment</h3>
+
+    <p>
+        Before deployment, we participated in mission planning
+        and a Field Level Risk Assessment (FLRA). The preparation
+        involved creating survey routes, reviewing remote-control
+        operations, assessing environmental conditions and
+        identifying potential operational hazards.
+    </p>
+
+    <p>
+        The field activity also introduced us to the importance
+        of safety procedures when operating autonomous marine
+        platforms in coastal environments.
+    </p>
+
+    <ul>
+        <li>Survey route and waypoint preparation</li>
+        <li>Remote-control operation</li>
+        <li>Assessment of weather and sea conditions</li>
+        <li>Identification of navigational hazards</li>
+        <li>Field communication and operational safety</li>
+        <li>Use of appropriate personal protective equipment</li>
+    </ul>
+
+
+    <!-- My Practical Experience -->
+
+    <h3>My Practical Experience</h3>
+
+    <p>
+        As part of the NF-POGO Centre of Excellence training
+        at the Marine Institute, Memorial University of
+        Newfoundland, I participated in hands-on training
+        and field deployment of the EchoBoat-160 ASV at
+        The Launch, Holyrood.
+    </p>
+
+    <p>
+        The training provided practical experience in mission
+        planning, survey route preparation, remote-controlled
+        navigation and field safety assessment. It also helped
+        me understand how autonomous surface platforms can
+        support hydrographic surveys and ocean observing
+        activities in coastal environments.
+    </p>
+
+
+    <!-- Photo Gallery -->
+
+    <h3>Photo Gallery</h3>
+
+    <div class="photo-grid">
+
+        <!-- ASV Photograph 01 -->
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/ASV1.jpeg"
+               target="_blank" rel="noopener">
+
+                <img
+                    src="../assets/images/nf-pogo-training/ASV1.jpeg"
+                    alt="EchoBoat-160 ASV field operation"
+                    loading="lazy"
+                >
+
+            </a>
+        </figure>
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/ASV2.jpeg"
+               target="_blank" rel="noopener">
+
+                <img
+                    src="../assets/images/nf-pogo-training/ASV2.jpeg"
+                    alt="ASV training photograph"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+               <figure>
+            <a href="../assets/images/nf-pogo-training/ASV3.jpeg"
+               target="_blank" rel="noopener">
+
+                <img
+                    src="../assets/images/nf-pogo-training/ASV3.jpeg"
+                    alt="ASV training photograph"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+                </figure>
+               <figure>
+            <a href="../assets/images/nf-pogo-training/ASV3.jpeg"
+               target="_blank" rel="noopener">
+
+                <img
+                    src="../assets/images/nf-pogo-training/ASV3.jpeg"
+                    alt="ASV training photograph"
+                    loading="lazy"
+                >
+
+            </a>
+        </figure>
+                </figure>
+               <figure>
+            <a href="../assets/images/nf-pogo-training/ASV4.jpeg"
+               target="_blank" rel="noopener">
+
+                <img
+                    src="../assets/images/nf-pogo-training/ASV4.jpeg"
+                    alt="ASV training photograph"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+                </figure>
+               <figure>
+            <a href="../assets/images/nf-pogo-training/ASV5.jpeg"
+               target="_blank" rel="noopener">
+
+                <img
+                    src="../assets/images/nf-pogo-training/ASV5.jpeg"
+                    alt="ASV training photograph"
+                    loading="lazy"
+                >
+
+            </a>
+        </figure>
+                </figure>
+               <figure>
+            <a href="../assets/images/nf-pogo-training/ASV6.jpeg"
+               target="_blank" rel="noopener">
+
+                <img
+                    src="../assets/images/nf-pogo-training/ASV6.jpeg"
+                    alt="ASV training photograph"
+                    loading="lazy"
+                >
+
+            </a>
+        </figure>
+                </figure>
+               <figure>
+            <a href="../assets/images/nf-pogo-training/ASV7.jpeg"
+               target="_blank" rel="noopener">
+
+                <img
+                    src="../assets/images/nf-pogo-training/ASV7.jpeg"
+                    alt="ASV training photograph"
+                    loading="lazy"
+                >
+
+            </a>
+        </figure>
+                </figure>
+               <figure>
+            <a href="../assets/images/nf-pogo-training/ASV8.jpeg"
+               target="_blank" rel="noopener">
+
+                <img
+                    src="../assets/images/nf-pogo-training/ASV8.jpeg"
+                    alt="ASV training photograph"
+                    loading="lazy"
+                >
+
+            </a>
+        </figure>
+                </figure>
+               <figure>
+            <a href="../assets/images/nf-pogo-training/ASV9.jpeg"
+               target="_blank" rel="noopener">
+
+                <img
+                    src="../assets/images/nf-pogo-training/ASV9.jpeg"
+                    alt="ASV training photograph"
+                    loading="lazy"
+                >
+
+            </a>
+        </figure>
+                </figure>
+               <figure>
+            <a href="../assets/images/nf-pogo-training/ASV10.jpeg"
+               target="_blank" rel="noopener">
+
+                <img
+                    src="../assets/images/nf-pogo-training/ASV10.jpeg"
+                    alt="ASV training photograph"
+                    loading="lazy"
+                >
+
+            </a>
+        </figure>
+      
+
+    </div>
+
+    <p class="figure-caption">
+        Photographs from the EchoBoat-160 ASV mission planning,
+        field deployment and practical training at The Launch,
+        Holyrood, on 25 November 2026.
+    </p>
+
+
+    <!-- Manufacturer's Website -->
+
+    <p>
+        <a href="https://www.seafloorsystems.com/"
+           target="_blank" rel="noopener">
+            Visit the manufacturer's website
+        </a>
+    </p>
+
+
+    <!-- Back to Contents -->
+
+    <p>
+        <a class="back-to-contents" href="#contents">
+            Back to contents
+        </a>
+    </p>
+
+</section>
+
+<!-- END OF SECTION 03: ASV -->
+
+        <!-- ============================================================
+     SECTION 04: SIDE-SCAN SONAR (SSS)
+     Edit this section independently.
+     ============================================================ -->
+
+<section id="side-scan" class="project-section training-section">
+
+    <h2>Side-scan Sonar (SSS)</h2>
+
+    <p>
+        Hands-on training and field operation of the Klein
+        System 3000 Dual-Frequency Side-scan Sonar as part
+        of the NF-POGO Centre of Excellence programme.
+    </p>
+
+    <p class="entry-meta">
+        Instructor: Chris Keats | Marine Institute,
+        Memorial University of Newfoundland
+    </p>
+
+
+    <!-- Featured Photograph -->
+
+    <figure>
+        <img
+            src="../assets/images/nf-pogo-training/SS3.jpeg"
+            alt="Klein System 3000 Dual-Frequency Side-scan Sonar"
+            loading="lazy"
+            style="width:100%; border-radius:12px;"
+        >
+        <figcaption class="figure-caption">
+            Klein System 3000 Side-scan Sonar used during
+            the NF-POGO field training.
+        </figcaption>
+    </figure>
+
+
+    <!-- Instrument Overview -->
+
+    <h3>Instrument Overview</h3>
+
+    <p>
+        The Klein System 3000 is a dual-frequency side-scan
+        sonar system designed for high-resolution acoustic
+        imaging of the seabed. The system consists of a
+        towed underwater instrument, commonly known as a
+        towfish, which transmits and receives acoustic
+        signals on both sides of its survey path.
+    </p>
+
+    <p>
+        The standard System 3000 configuration operates at
+        100 kHz and 500 kHz. The lower frequency provides
+        wider seabed coverage, while the higher frequency
+        provides more detailed images over a shorter range.
+        This dual-frequency capability makes the instrument
+        useful for a wide range of marine survey applications.
+    </p>
+
+
+    <!-- Instrument Details -->
+
+    <h3>Instrument Details</h3>
+
+    <table class="instrument-table">
+        <tbody>
+
+            <tr>
+                <th scope="row">Manufacturer</th>
+                <td>Klein Marine Systems, USA</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Model</th>
+                <td>Klein System 3000</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Instrument Type</th>
+                <td>Dual-Frequency Side-scan Sonar (SSS)</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Operating Frequencies</th>
+                <td>100 kHz and 500 kHz (standard configuration)</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Deployment Method</th>
+                <td>Towed underwater platform (towfish)</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Measurement Principle</th>
+                <td>Acoustic backscatter</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Data Output</th>
+                <td>Acoustic seabed imagery (sonograms)</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Primary Application</th>
+                <td>Seabed imaging and characterization</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Instructor</th>
+                <td>Chris Keats</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Training Institution</th>
+                <td>
+                    Marine Institute, Memorial University
+                    of Newfoundland
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+
+
+    <!-- Working Principle -->
+
+    <h3>Working Principle</h3>
+
+    <p>
+        Side-scan sonar operates by transmitting acoustic
+        pulses towards the seabed on both the port and
+        starboard sides of the towfish. When these acoustic
+        signals interact with the seabed and underwater
+        objects, part of the acoustic energy is reflected
+        back towards the instrument.
+    </p>
+
+    <p>
+        The sonar records the intensity and travel time
+        of the returning acoustic signals. Differences in
+        acoustic backscatter provide information about
+        seabed texture, surface roughness and underwater
+        features.
+    </p>
+
+    <p>
+        Objects extending above the seabed can produce
+        acoustic shadows, which help identify their shape,
+        orientation and relative height. As the towfish
+        moves along the survey route, successive acoustic
+        measurements are combined to produce a continuous
+        image of the seabed.
+    </p>
+
+    <p>
+        Unlike a multibeam echosounder, conventional
+        side-scan sonar primarily produces acoustic imagery
+        rather than direct bathymetric measurements.
+    </p>
+
+
+    <!-- Dual-Frequency Operation -->
+
+    <h3>Dual-Frequency Operation</h3>
+
+    <table class="instrument-table">
+        <thead>
+            <tr>
+                <th>Frequency</th>
+                <th>Characteristics and Applications</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <th scope="row">100 kHz</th>
+                <td>
+                    Lower-frequency acoustic imaging with
+                    wider seabed coverage and longer
+                    survey range.
+                </td>
+            </tr>
+
+            <tr>
+                <th scope="row">500 kHz</th>
+                <td>
+                    Higher-frequency acoustic imaging with
+                    finer spatial detail, suitable for
+                    identifying smaller seabed features
+                    and underwater objects.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+
+    <!-- Scientific Applications -->
+
+    <h3>Scientific Applications</h3>
+
+    <ul>
+        <li>Seabed mapping and characterization</li>
+        <li>Marine benthic habitat mapping</li>
+        <li>Identification of seabed sediment patterns</li>
+        <li>Detection of underwater objects and obstacles</li>
+        <li>Shipwreck detection and marine archaeology</li>
+        <li>Underwater infrastructure inspection</li>
+        <li>Coastal and offshore hydrographic surveys</li>
+        <li>Marine environmental and geological investigations</li>
+    </ul>
+
+
+    <!-- Survey Operation -->
+
+    <h3>Survey Operation and Data Interpretation</h3>
+
+    <p>
+        During a typical side-scan sonar survey, the
+        towfish is deployed from a survey vessel and
+        towed along planned survey lines. Maintaining
+        suitable towing speed, towfish altitude and
+        survey line spacing is important for obtaining
+        consistent acoustic imagery and adequate seabed
+        coverage.
+    </p>
+
+    <p>
+        The collected acoustic imagery can be processed
+        and interpreted to identify seabed features,
+        acoustic backscatter patterns and underwater
+        objects. Multiple survey lines can also be
+        combined to produce a georeferenced acoustic
+        mosaic of the surveyed area when suitable
+        positioning data are available.
+    </p>
+
+
+    <!-- My Practical Experience -->
+
+    <h3>My Practical Experience</h3>
+
+    <p>
+        As part of the NF-POGO Centre of Excellence
+        training at the Marine Institute, Memorial
+        University of Newfoundland, I participated in
+        practical training with the Klein System 3000
+        Side-scan Sonar under the instruction of
+        Chris Keats.
+    </p>
+
+    <p>
+        The training provided practical exposure to
+        underwater acoustic survey technology and helped
+        me understand the working principles of side-scan
+        sonar, towfish deployment and the importance of
+        acoustic imaging in marine research.
+    </p>
+
+    <p>
+        This experience also helped me develop a better
+        understanding of how acoustic remote sensing
+        techniques can support seabed characterization,
+        marine habitat mapping and hydrographic surveys.
+    </p>
+
+
+    <!-- Photo Gallery -->
+
+    <h3>Photo Gallery</h3>
+
+    <div class="photo-grid">
+
+        <!-- SSS Photograph 01 -->
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/SS1.jpeg"
+               target="_blank" rel="noopener">
+                <img
+                    src="../assets/images/nf-pogo-training/SS1.jpeg"
+                    alt="Side-scan sonar training photograph 1"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+
+
+        <!-- SSS Photograph 02 -->
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/SS2.jpeg"
+               target="_blank" rel="noopener">
+                <img
+                    src="../assets/images/nf-pogo-training/SS2.jpeg"
+                    alt="Side-scan sonar training photograph 2"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+
+
+        <!-- SSS Photograph 03 -->
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/SS3.jpeg"
+               target="_blank" rel="noopener">
+                <img
+                    src="../assets/images/nf-pogo-training/SS3.jpeg"
+                    alt="Klein System 3000 instrument identification"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+
+
+        <!-- SSS Photograph 04 -->
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/SS4.jpeg"
+               target="_blank" rel="noopener">
+                <img
+                    src="../assets/images/nf-pogo-training/SS4.jpeg"
+                    alt="Side-scan sonar training photograph 4"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+
+
+        <!-- SSS Photograph 05 -->
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/SS5.jpeg"
+               target="_blank" rel="noopener">
+                <img
+                    src="../assets/images/nf-pogo-training/SS5.jpeg"
+                    alt="Side-scan sonar training photograph 5"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+
+
+        <!-- SSS Photograph 06 -->
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/SS6.jpeg"
+               target="_blank" rel="noopener">
+                <img
+                    src="../assets/images/nf-pogo-training/SS6.jpeg"
+                    alt="Side-scan sonar training photograph 6"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+
+
+        <!-- SSS Photograph 07 -->
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/SS7.jpeg"
+               target="_blank" rel="noopener">
+                <img
+                    src="../assets/images/nf-pogo-training/SS7.jpeg"
+                    alt="Side-scan sonar training photograph 7"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+
+
+        <!-- SSS Photograph 08 -->
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/SS8.jpeg"
+               target="_blank" rel="noopener">
+                <img
+                    src="../assets/images/nf-pogo-training/SS8.jpeg"
+                    alt="Side-scan sonar training photograph 8"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+
+
+        <!-- SSS Photograph 09 -->
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/SS9.jpeg"
+               target="_blank" rel="noopener">
+                <img
+                    src="../assets/images/nf-pogo-training/SS9.jpeg"
+                    alt="Side-scan sonar training photograph 9"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+
+
+        <!-- SSS Photograph 10 -->
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/SS10.jpeg"
+               target="_blank" rel="noopener">
+                <img
+                    src="../assets/images/nf-pogo-training/SS10.jpeg"
+                    alt="Side-scan sonar training photograph 10"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+
+
+        <!-- SSS Photograph 11 -->
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/SS11.jpeg"
+               target="_blank" rel="noopener">
+                <img
+                    src="../assets/images/nf-pogo-training/SS11.jpeg"
+                    alt="Side-scan sonar training photograph 11"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+
+
+        <!-- SSS Photograph 12 -->
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/SS12.jpeg"
+               target="_blank" rel="noopener">
+                <img
+                    src="../assets/images/nf-pogo-training/SS12.jpeg"
+                    alt="Side-scan sonar training photograph 12"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+
+    </div>
+
+    <p class="figure-caption">
+        Photographs from the Klein System 3000 Side-scan
+        Sonar practical training and field activities
+        conducted under the instruction of Chris Keats
+        as part of the NF-POGO Centre of Excellence programme.
+    </p>
+
+
+    <!-- Manufacturer's Website -->
+
+    <p>
+        <a href="https://www.klein.com/"
+           target="_blank" rel="noopener">
+            Visit the manufacturer's website
+        </a>
+    </p>
+
+
+    <!-- Back to Contents -->
+
+    <p>
+        <a class="back-to-contents" href="#contents">
+            Back to contents
+        </a>
+    </p>
+
+</section>
+
+<!-- END OF SECTION 04: SIDE-SCAN SONAR -->
+        <!-- ============================================================
+     SECTION 05: MULTIBEAM ECHOSOUNDER (MBES)
+     Edit this section independently.
+     ============================================================ -->
+
+<section id="multibeam" class="project-section training-section">
+
+    <h2>Multibeam Echosounder (MBES)</h2>
+
+    <p>
+        Hands-on training in multibeam acoustic surveying,
+        seabed mapping and sediment grab sampling aboard
+        the research vessel GC Bradshaw as part of the
+        NF-POGO Centre of Excellence programme.
+    </p>
+
+    <p class="entry-meta">
+        The Launch, Holyrood, Newfoundland, Canada
+    </p>
+
+
+    <!-- Instructors -->
+
+    <h3>Instructors</h3>
+
+    <p>
+        <strong>Olga Telecka</strong><br>
+        Chair, Ocean Mapping Program<br>
+        Marine Institute, Memorial University of Newfoundland
+    </p>
+
+    <p>
+        <strong>Benjamin Misiuk</strong><br>
+        Assistant Professor, Department of Geography<br>
+        Memorial University of Newfoundland
+    </p>
+
+
+    <!-- Featured Photograph -->
+
+    <figure>
+        <img
+            src="../assets/images/nf-pogo-training/MBES1.jpeg"
+            alt="Multibeam echosounder field training aboard GC Bradshaw"
+            loading="lazy"
+            style="width:100%; border-radius:12px;"
+        >
+        <figcaption class="figure-caption">
+            Multibeam echosounder field training as part of
+            the NF-POGO Centre of Excellence programme.
+        </figcaption>
+    </figure>
+
+
+    <!-- Instrument Overview -->
+
+    <h3>Instrument Overview</h3>
+
+    <p>
+        A Multibeam Echosounder (MBES) is an acoustic
+        remote sensing instrument used to measure water
+        depth and map seabed topography. Unlike a
+        single-beam echosounder, which measures depth
+        along a narrow path beneath a vessel, an MBES
+        collects depth measurements across a wide swath
+        of the seabed.
+    </p>
+
+    <p>
+        In addition to bathymetric measurements, multibeam
+        systems can record acoustic backscatter intensity,
+        which provides information about the acoustic
+        properties of the seabed. These measurements
+        are widely used in hydrographic surveying,
+        marine geology and benthic habitat mapping.
+    </p>
+
+    <p>
+        During our field training, the multibeam
+        echosounder was installed on a pole-mounted
+        system aboard the research vessel GC Bradshaw.
+        The instrument was lowered vertically into the
+        water before conducting acoustic observations.
+    </p>
+
+
+    <!-- Instrument Details -->
+
+    <h3>Instrument Details</h3>
+
+    <table class="instrument-table">
+        <tbody>
+
+            <tr>
+                <th scope="row">Instrument Type</th>
+                <td>Multibeam Echosounder (MBES)</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Survey Platform</th>
+                <td>Research Vessel GC Bradshaw</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Mounting Configuration</th>
+                <td>Vessel-mounted deployable pole system</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Measurement Principle</th>
+                <td>Acoustic travel time and backscatter</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Primary Measurements</th>
+                <td>Water depth and seabed topography</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Additional Data Product</th>
+                <td>Acoustic backscatter intensity</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Complementary Sampling</th>
+                <td>Seabed sediment grab sampling</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Primary Application</th>
+                <td>Bathymetric mapping and seabed characterization</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Instructors</th>
+                <td>Olga Telecka and Benjamin Misiuk</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Training Institution</th>
+                <td>
+                    Marine Institute, Memorial University
+                    of Newfoundland
+                </td>
+            </tr>
+
+            <tr>
+                <th scope="row">Training Location</th>
+                <td>
+                    The Launch, Holyrood, Newfoundland, Canada
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+
+
+    <!-- Working Principle -->
+
+    <h3>Working Principle</h3>
+
+    <p>
+        A multibeam echosounder operates by transmitting
+        acoustic pulses, commonly known as pings, into
+        the water column. These acoustic signals travel
+        towards the seabed and are reflected back to
+        the instrument.
+    </p>
+
+    <p>
+        The system measures the two-way travel time of
+        the returning acoustic signals. Using the speed
+        of sound in seawater and the direction of the
+        received beams, the system calculates the
+        position and depth of multiple points across
+        the seabed.
+    </p>
+
+    <p>
+        As the survey vessel moves forward, successive
+        acoustic measurements create a dense collection
+        of depth observations. These observations can
+        be processed to generate detailed bathymetric
+        maps and three-dimensional representations
+        of the seabed.
+    </p>
+
+    <p>
+        Accurate multibeam surveying requires corrections
+        for variations in sound speed, vessel position,
+        heading, vessel motion and water level. These
+        corrections help reduce measurement errors
+        and improve the quality of the final
+        bathymetric products.
+    </p>
+
+
+    <!-- Bathymetry and Backscatter -->
+
+    <h3>Bathymetry and Acoustic Backscatter</h3>
+
+    <p>
+        Multibeam echosounder systems can provide two
+        complementary types of information about
+        the seabed.
+    </p>
+
+    <table class="instrument-table">
+
+        <thead>
+            <tr>
+                <th>Data Product</th>
+                <th>Description and Application</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <th scope="row">Bathymetry</th>
+                <td>
+                    Measurements of water depth used to
+                    describe seabed elevation, slope,
+                    morphology and underwater topography.
+                </td>
+            </tr>
+
+            <tr>
+                <th scope="row">Acoustic Backscatter</th>
+                <td>
+                    Measurements of the intensity of
+                    returning acoustic signals, which
+                    can provide information about seabed
+                    roughness and sediment characteristics.
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <p>
+        Combining bathymetric and acoustic backscatter
+        information can support a more comprehensive
+        understanding of seabed morphology and
+        benthic environments.
+    </p>
+
+
+    <!-- Survey Operation -->
+
+    <h3>Instrument Deployment and Survey Operation</h3>
+
+    <p>
+        During the field training aboard GC Bradshaw,
+        the pole-mounted multibeam echosounder was
+        lowered vertically into the water to position
+        the acoustic transducer below the water surface.
+    </p>
+
+    <p>
+        Once submerged, the instrument transmitted
+        acoustic pings and received returning signals
+        from the seabed. The field activity provided
+        an opportunity to observe the practical
+        operation of a vessel-mounted acoustic
+        surveying system.
+    </p>
+
+    <p>
+        The training also introduced the relationship
+        between acoustic measurements, vessel movement,
+        survey coverage and seabed mapping.
+    </p>
+
+
+    <!-- Grab Sampling and Ground-truthing -->
+
+    <h3>Grab Sampling and Ground-truthing</h3>
+
+    <p>
+        Alongside the multibeam survey, we conducted
+        seabed grab sampling to support the interpretation
+        and validation of acoustic observations.
+    </p>
+
+    <p>
+        Grab sampling is a direct sampling technique
+        in which a mechanical sampler is lowered to
+        the seabed to collect surface sediments.
+        The collected samples provide physical
+        information about the seabed material,
+        complementing remotely sensed acoustic data.
+    </p>
+
+    <p>
+        Acoustic backscatter intensity can vary with
+        sediment grain size, seabed roughness, hardness
+        and other physical properties. However,
+        backscatter alone cannot always reliably
+        identify sediment types.
+    </p>
+
+    <p>
+        Comparing physical sediment samples with
+        acoustic observations from corresponding
+        locations is known as ground-truthing.
+        This approach supports seabed classification
+        and improves confidence in the interpretation
+        of acoustic data.
+    </p>
+
+    <ul>
+        <li>Collection of physical seabed sediment samples</li>
+        <li>Direct observation of seabed material</li>
+        <li>Comparison of physical and acoustic observations</li>
+        <li>Support for seabed sediment classification</li>
+        <li>Ground-truthing of acoustic habitat interpretations</li>
+    </ul>
+
+
+    <!-- Scientific Applications -->
+
+    <h3>Scientific Applications</h3>
+
+    <ul>
+        <li>High-resolution bathymetric mapping</li>
+        <li>Seabed morphology and terrain analysis</li>
+        <li>Marine benthic habitat mapping</li>
+        <li>Seabed sediment characterization</li>
+        <li>Hydrographic and navigational surveys</li>
+        <li>Marine geological and geomorphological studies</li>
+        <li>Coastal and offshore environmental assessments</li>
+        <li>Marine spatial planning and conservation</li>
+        <li>Underwater infrastructure surveys</li>
+    </ul>
+
+
+    <!-- My Practical Experience -->
+
+    <h3>My Practical Experience</h3>
+
+    <p>
+        As part of the NF-POGO Centre of Excellence
+        training at the Marine Institute, Memorial
+        University of Newfoundland, I participated in
+        multibeam echosounder field training aboard
+        the research vessel GC Bradshaw at The Launch,
+        Holyrood, under the instruction of Olga Telecka
+        and Benjamin Misiuk.
+    </p>
+
+    <p>
+        During the field activity, I gained practical
+        exposure to the deployment and operation of
+        a pole-mounted multibeam echosounder and
+        developed an understanding of how acoustic
+        measurements are used to map the seabed.
+    </p>
+
+    <p>
+        I also participated in sediment grab sampling
+        alongside the acoustic survey. This experience
+        helped me understand the importance of combining
+        acoustic remote sensing with direct physical
+        observations for seabed characterization
+        and ground-truthing.
+    </p>
+
+    <p>
+        The training strengthened my understanding of
+        ocean mapping technologies and their applications
+        in observational oceanography, marine habitat
+        studies and ecosystem-based marine research.
+    </p>
+
+
+    <!-- Photo Gallery -->
+
+    <h3>Photo Gallery</h3>
+
+    <div class="photo-grid">
+
+        <!-- MBES Photograph 01 -->
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/MBES1.jpeg"
+               target="_blank" rel="noopener">
+                <img
+                    src="../assets/images/nf-pogo-training/MBES1.jpeg"
+                    alt="Multibeam echosounder training photograph 1"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+
+
+        <!-- MBES Photograph 02 -->
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/MBES2.jpeg"
+               target="_blank" rel="noopener">
+                <img
+                    src="../assets/images/nf-pogo-training/MBES2.jpeg"
+                    alt="Multibeam echosounder training photograph 2"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+
+
+        <!-- MBES Photograph 03 -->
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/MBES3.jpeg"
+               target="_blank" rel="noopener">
+                <img
+                    src="../assets/images/nf-pogo-training/MBES3.jpeg"
+                    alt="Multibeam echosounder training photograph 3"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+
+
+        <!-- MBES Photograph 04 -->
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/MBES4.jpeg"
+               target="_blank" rel="noopener">
+                <img
+                    src="../assets/images/nf-pogo-training/MBES4.jpeg"
+                    alt="Multibeam echosounder training photograph 4"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+
+
+        <!-- MBES Photograph 05 -->
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/MBES5.jpeg"
+               target="_blank" rel="noopener">
+                <img
+                    src="../assets/images/nf-pogo-training/MBES5.jpeg"
+                    alt="Multibeam echosounder training photograph 5"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+
+
+        <!-- MBES Photograph 06 -->
+
+        <figure>
+            <a href="../assets/images/nf-pogo-training/MBES6.jpeg"
+               target="_blank" rel="noopener">
+                <img
+                    src="../assets/images/nf-pogo-training/MBES6.jpeg"
+                    alt="Multibeam echosounder training photograph 6"
+                    loading="lazy"
+                >
+            </a>
+        </figure>
+
+    </div>
+
+    <p class="figure-caption">
+        Photographs from the multibeam echosounder
+        survey and sediment grab sampling activities
+        aboard GC Bradshaw at The Launch, Holyrood,
+        as part of the NF-POGO Centre of Excellence
+        programme.
+    </p>
+
+
+    <!-- Back to Contents -->
+
+    <p>
+        <a class="back-to-contents" href="#contents">
+            Back to contents
+        </a>
+    </p>
+
+</section>
+
+<!-- ============================================================
+     SECTION 06: WORKSHOPS AND TECHNICAL LEARNING
+     Add each new workshop as an independent subsection.
+     ============================================================ -->
+
+<section id="workshops" class="project-section training-section">
+
+    <h2>Workshops and Technical Learning</h2>
+
+    <p>
+        Professional development and hands-on technical
+        training in scientific computing, ocean data
+        analysis and research tools as part of the
+        NF-POGO Centre of Excellence programme.
+    </p>
+
+
+    <!-- ========================================================
+         WORKSHOP 01: ACENET PYTHON OCEAN DATA ANALYTICS BOOTCAMP
+         ======================================================== -->
+
+    <div id="acenET-python">
+
+        <h3>Python Ocean Data Analytics Bootcamp</h3>
+
+        <p class="entry-meta">
+            30 November – 4 December 2026 |
+            ACENET | Marine Institute, St. John's, Canada
+        </p>
+
+
+        <!-- Featured Photograph -->
+
+        <figure>
+            <img
+                src="../assets/images/nf-pogo-training/A1.jpeg"
+                alt="ACENET Python Ocean Data Analytics Bootcamp"
+                loading="lazy"
+                style="width:100%; border-radius:12px;"
+            >
+            <figcaption class="figure-caption">
+                Five-day Python Ocean Data Analytics Bootcamp
+                conducted by ACENET.
+            </figcaption>
+        </figure>
+
+
+        <!-- Workshop Overview -->
+
+        <h3>Workshop Overview</h3>
+
+        <p>
+            The Python Ocean Data Analytics Bootcamp was
+            a five-day, hands-on workshop conducted by
+            ACENET, focusing on Python programming and
+            its applications in oceanography.
+        </p>
+
+        <p>
+            The workshop covered fundamental programming,
+            scientific computing, data preparation,
+            statistical analysis and visualization using
+            oceanographic datasets.
+        </p>
+
+
+        <!-- About ACENET -->
+
+        <h3>About ACENET</h3>
+
+        <p>
+            ACENET is an Atlantic Canadian organization
+            supporting research through advanced research
+            computing, high-performance computing (HPC),
+            technical expertise and professional training.
+            It is a regional partner of the Digital
+            Research Alliance of Canada.
+        </p>
+
+
+        <!-- Workshop Details -->
+
+        <h3>Workshop Details</h3>
+
+        <table class="instrument-table">
+            <tbody>
+
+                <tr>
+                    <th scope="row">Workshop</th>
+                    <td>Python Ocean Data Analytics Bootcamp</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Organizer</th>
+                    <td>ACENET</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Duration</th>
+                    <td>5 days (35 hours)</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Training Dates</th>
+                    <td>30 November – 4 December 2026</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Level</th>
+                    <td>Beginner</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Training Format</th>
+                    <td>In-person, hands-on workshop</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Programming Language</th>
+                    <td>Python</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Python Libraries</th>
+                    <td>Pandas, NumPy, Matplotlib and Seaborn</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Location</th>
+                    <td>
+                        Fisheries and Marine Institute,
+                        Memorial University of Newfoundland,
+                        St. John's, Canada
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+
+
+        <!-- Instructors -->
+
+        <h3>Instructors</h3>
+
+        <ul>
+            <li>
+                <strong>Tannia Chevez</strong> –
+                Digital Training Specialist
+            </li>
+
+            <li>
+                <strong>Oliver Stueker</strong> –
+                Research Consultant
+            </li>
+
+            <li>
+                <strong>Robert Antwi</strong> –
+                Digital Trainer
+            </li>
+
+            <li>
+                <strong>James Howse</strong> –
+                Digital Trainer
+            </li>
+        </ul>
+
+
+        <!-- Daily Training Schedule -->
+
+        <h3>Training Modules</h3>
+
+        <table class="instrument-table">
+
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Topic</th>
+                    <th>Learning Activities</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <th scope="row">Day 1</th>
+                    <td>Python Fundamentals</td>
+                    <td>
+                        Variables, data types, lists,
+                        dictionaries, loops and conditional
+                        statements.
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Day 2</th>
+                    <td>Python and Pandas</td>
+                    <td>
+                        Functions, libraries, data loading,
+                        exploration and manipulation.
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Day 3</th>
+                    <td>Data Cleaning and Visualization</td>
+                    <td>
+                        Missing values, duplicates,
+                        Matplotlib, Seaborn and spatial
+                        data visualization.
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Day 4</th>
+                    <td>NumPy and Scientific Computing</td>
+                    <td>
+                        Numerical arrays, mathematical
+                        operations, statistics and sea
+                        surface temperature analysis.
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Day 5</th>
+                    <td>Capstone Project</td>
+                    <td>
+                        Oceanographic data analysis,
+                        visualization, interpretation
+                        and presentation.
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+
+
+        <!-- Technical Skills -->
+
+        <h3>Technical Skills Developed</h3>
+
+        <ul>
+            <li>Python programming for oceanographic research</li>
+            <li>Data manipulation and analysis using Pandas</li>
+            <li>Numerical and statistical computing using NumPy</li>
+            <li>Data cleaning and preprocessing</li>
+            <li>Scientific visualization using Matplotlib and Seaborn</li>
+            <li>Exploratory analysis of oceanographic datasets</li>
+            <li>Scientific data interpretation and presentation</li>
+        </ul>
+
+
+        <!-- My Practical Experience -->
+
+        <h3>My Practical Experience</h3>
+
+        <p>
+            As part of the NF-POGO Centre of Excellence
+            programme, I participated in this five-day
+            Python bootcamp to strengthen my programming
+            and scientific data analysis skills.
+        </p>
+
+        <p>
+            The hands-on exercises helped me develop a
+            better understanding of Python-based workflows
+            for processing, analyzing and visualizing
+            oceanographic datasets. These skills are
+            particularly relevant to my ongoing research
+            on Lagrangian particle tracking and marine
+            connectivity modelling using OceanParcels.
+        </p>
+
+
+        <!-- Photo Gallery -->
+
+        <h3>Photo Gallery</h3>
+
+        <div class="photo-grid">
+
+            <!-- ACENET Photograph 01 -->
+
+            <figure>
+                <a href="../assets/images/nf-pogo-training/A1.jpeg"
+                   target="_blank" rel="noopener">
+                    <img src="../assets/images/nf-pogo-training/A1.jpeg"
+                         alt="ACENET Python workshop photograph 1"
+                         loading="lazy">
+                </a>
+            </figure>
+
+
+            <!-- ACENET Photograph 02 -->
+
+            <figure>
+                <a href="../assets/images/nf-pogo-training/A2.jpeg"
+                   target="_blank" rel="noopener">
+                    <img src="../assets/images/nf-pogo-training/A2.jpeg"
+                         alt="ACENET Python workshop photograph 2"
+                         loading="lazy">
+                </a>
+            </figure>
+
+
+            <!-- ACENET Photograph 03 -->
+
+            <figure>
+                <a href="../assets/images/nf-pogo-training/A3.jpeg"
+                   target="_blank" rel="noopener">
+                    <img src="../assets/images/nf-pogo-training/A3.jpeg"
+                         alt="ACENET Python workshop photograph 3"
+                         loading="lazy">
+                </a>
+            </figure>
+
+
+            <!-- ACENET Photograph 04 -->
+
+            <figure>
+                <a href="../assets/images/nf-pogo-training/A4.jpeg"
+                   target="_blank" rel="noopener">
+                    <img src="../assets/images/nf-pogo-training/A4.jpeg"
+                         alt="ACENET Python workshop photograph 4"
+                         loading="lazy">
+                </a>
+            </figure>
+
+
+            <!-- ACENET Photograph 05 -->
+
+            <figure>
+                <a href="../assets/images/nf-pogo-training/A5.jpeg"
+                   target="_blank" rel="noopener">
+                    <img src="../assets/images/nf-pogo-training/A5.jpeg"
+                         alt="ACENET Python workshop photograph 5"
+                         loading="lazy">
+                </a>
+            </figure>
+
+
+            <!-- ACENET Photograph 06 -->
+
+            <figure>
+                <a href="../assets/images/nf-pogo-training/A6.jpeg"
+                   target="_blank" rel="noopener">
+                    <img src="../assets/images/nf-pogo-training/A6.jpeg"
+                         alt="ACENET Python workshop photograph 6"
+                         loading="lazy">
+                </a>
+            </figure>
+
+
+            <!-- ACENET Photograph 07 -->
+
+            <figure>
+                <a href="../assets/images/nf-pogo-training/A7.jpeg"
+                   target="_blank" rel="noopener">
+                    <img src="../assets/images/nf-pogo-training/A7.jpeg"
+                         alt="ACENET Python workshop photograph 7"
+                         loading="lazy">
+                </a>
+            </figure>
+
+
+            <!-- ACENET Photograph 08 -->
+
+            <figure>
+                <a href="../assets/images/nf-pogo-training/A8.jpeg"
+                   target="_blank" rel="noopener">
+                    <img src="../assets/images/nf-pogo-training/A8.jpeg"
+                         alt="ACENET Python workshop photograph 8"
+                         loading="lazy">
+                </a>
+            </figure>
+
+
+            <!-- ACENET Photograph 09 -->
+
+            <figure>
+                <a href="../assets/images/nf-pogo-training/A9.jpeg"
+                   target="_blank" rel="noopener">
+                    <img src="../assets/images/nf-pogo-training/A9.jpeg"
+                         alt="ACENET Python workshop photograph 9"
+                         loading="lazy">
+                </a>
+            </figure>
+
+
+            <!-- ACENET Photograph 10 -->
+
+            <figure>
+                <a href="../assets/images/nf-pogo-training/A10.jpeg"
+                   target="_blank" rel="noopener">
+                    <img src="../assets/images/nf-pogo-training/A10.jpeg"
+                         alt="ACENET Python workshop photograph 10"
+                         loading="lazy">
+                </a>
+            </figure>
+
+
+            <!-- ACENET Photograph 11 -->
+
+            <figure>
+                <a href="../assets/images/nf-pogo-training/A11.jpeg"
+                   target="_blank" rel="noopener">
+                    <img src="../assets/images/nf-pogo-training/A11.jpeg"
+                         alt="ACENET Python workshop photograph 11"
+                         loading="lazy">
+                </a>
+            </figure>
+
+
+            <!-- ACENET Photograph 12 -->
+
+            <figure>
+                <a href="../assets/images/nf-pogo-training/A12.jpeg"
+                   target="_blank" rel="noopener">
+                    <img src="../assets/images/nf-pogo-training/A12.jpeg"
+                         alt="ACENET Python workshop photograph 12"
+                         loading="lazy">
+                </a>
+            </figure>
+
+        </div>
+
+        <p class="figure-caption">
+            Photographs from the five-day ACENET Python
+            Ocean Data Analytics Bootcamp at the Marine
+            Institute, 30 November – 4 December 2026.
+        </p>
+
+
+        <!-- Useful Resources -->
+
+        <h3>Useful Resources</h3>
+
+        <ul>
+            <li>
+                <a href="https://www.ace-net.ca/"
+                   target="_blank" rel="noopener">
+                    ACENET Official Website
+                </a>
+            </li>
+        </ul>
+
+    </div>
+
+    <!-- END OF WORKSHOP 01: ACENET PYTHON BOOTCAMP -->
+
+
+    <!-- ========================================================
+         WORKSHOP 02: FUTURE WORKSHOP
+         Add your next workshop here.
+         ======================================================== -->
+
+
+    <!-- Back to Contents -->
+
+    <p>
+        <a class="back-to-contents" href="#contents">
+            Back to contents
+        </a>
+    </p>
+
+</section>
+
+<!-- END OF SECTION 06: WORKSHOPS AND TECHNICAL LEARNING -->
+    </main>
+<!-- FOOTER NAVIGATION -->
+<div class="project-nav">
+ <a href="../index.html#scholar-journey">
+  Back to portfolio
+ </a>
+ <a href="life-in-canada.html">
+  Life in Canada
+  <i class="fas fa-arrow-right">
+  </i>
+ </a>
+</div>
+<footer class="footer">
+ <div class="footer-bottom">
+  <p>
+   © Md Abu Yousuf Prodhan. All rights reserved.
+  </p>
+ </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

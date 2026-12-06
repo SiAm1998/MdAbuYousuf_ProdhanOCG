@@ -91,26 +91,22 @@
             font-size: 0.95rem;
         }
         .test-btn:hover { opacity: 0.9; }
-
-        /* Prevent nav overlap with the CTA button as item count grows */
-        .nav-links {
-            flex-wrap: nowrap;
+        /* Homepage navigation: extra links require a wider desktop layout. */
+        @media (min-width: 1501px) {
+            .nav-links { gap: 0.85rem; }
+            .nav-container { gap: 1rem; }
         }
-        .nav-links li a {
-            white-space: nowrap;
-            font-size: 0.9rem;
+        @media (max-width: 1500px) {
+            .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0;
+                background: white; flex-direction: column; align-items: flex-start;
+                padding: 1.5rem 2rem; gap: 1rem; max-height: calc(100dvh - 70px);
+                overflow-y: auto; box-shadow: var(--shadow); }
+            .nav-links.active { display: flex; }
+            .nav-cta { display: none; }
+            .mobile-toggle { display: block; }
         }
-        .nav-container {
-            gap: 1rem;
-        }
-        @media (max-width: 1150px) {
-            .nav-links,
-            .nav-cta {
-                display: none;
-            }
-            .mobile-toggle {
-                display: block;
-            }
+        @media (max-width: 480px) {
+            .nav-logo { white-space: normal; flex-shrink: 1; }
         }
     </style>
 </head>
@@ -123,13 +119,16 @@
         <div class="nav-container">
             <div class="nav-logo"><span>Yousuf's academic portfolio</span></div>
             <ul class="nav-links" id="navLinks">
-                <li><a href="#about">Home</a></li>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#ongoing-projects">Ongoing Projects</a></li>
                 <li><a href="#research">Research</a></li>
                 <li><a href="#publications">Publications</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#awards">Awards</a></li>
                 <li><a href="#tests">Tests</a></li>
                 <li><a href="projects/internship.html">Internship</a></li>
+                <li><a href="pages/nf-pogo-training.html">NF-POGO Training</a></li>
+                <li><a href="pages/life-in-canada.html">Personal Journal</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <a href="mailto:abuyousuf.prodhan@dal.ca" class="nav-cta">Get in Touch</a>
@@ -190,7 +189,7 @@
     <!-- ============================================================
          ABOUT SECTION
          ============================================================ -->
-    <section class="section" id="Home">
+    <section class="section" id="about">
         <div class="section-header">
             <span class="section-label">About Me</span>
             <h2 class="section-title">Researcher. Oceanographer. Explorer.</h2>
@@ -310,6 +309,101 @@
 
             </div>
         </div>
+    </section>
+
+    <!-- ONGOING PROJECTS SECTION -->
+    <section class="section" id="ongoing-projects">
+        <div class="section-header">
+            <span class="section-label">Current Research</span>
+            <h2 class="section-title">Ongoing Projects</h2>
+            <p class="section-subtitle">Current research and collaborative activities as part of the NF-POGO Centre of Excellence (2026–2027).</p>
+        </div>
+        <div class="section-body">
+            <div class="projects-grid">
+                <div class="project-card fade-in">
+                    <div class="project-image">
+                        <!-- PROJECT A IMAGE PLACEHOLDER -->
+                        <img src="assets/images/CMEMS_Surface_Currents_MCA_Apr2025.png" alt="Marine Conservation Area Connectivity">
+                        <span class="project-year">2026–27 · Ongoing</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-tags">
+                            <span class="project-tag">OceanParcels</span>
+                            <span class="project-tag">Python</span>
+                            <span class="project-tag">Lagrangian Modelling</span>
+                            <span class="project-tag">Marine Connectivity</span>
+                        </div>
+                        <h3 class="project-title">Effectiveness and functional role of conservation areas on the Newfoundland and Labrador shelf: Small and large-scale connectivity</h3>
+                        <p class="project-desc">Investigating connectivity among marine conservation areas on the Newfoundland and Labrador shelf using Lagrangian particle tracking, with Funk Island Deep as a benchmark for small-scale connectivity.</p>
+                        <div class="project-footer">
+                            <div class="project-links"><span class="project-tag">Project A</span></div>
+                            <a href="projects/mca-connectivity.html" class="project-btn">Details <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-image">
+                        <!-- PROJECT B IMAGE PLACEHOLDER -->
+                        <img src="assets/images/GOOS_logo.jpg" alt="FAIR Assessment of Ocean Observation Data">
+                        <span class="project-year">2026–27 · Ongoing</span>
+                </div>
+                    <div class="project-body">
+                        <div class="project-tags">
+                            <span class="project-tag">FAIR Principles</span>
+                            <span class="project-tag">Ocean Observations</span>
+                            <span class="project-tag">Essential EOVs</span>
+                            <span class="project-tag">Data Evaluation</span>
+                        </div>
+                        <h3 class="project-title">Assessing FAIR Data Readiness for Selected GOOS Physical EOV Data Streams: A Developing Country Case Study
+</h3>
+                        <p class="project-desc">Contributing to a collaborative NF-POGO project developing a framework to assess the FAIR (Findability,
+                        Accessibility, Interoperability, and Reusability) readiness of three Essential Ocean Variables (SSH, SST, and SSS) across ten 
+                            participating countries in South America, Africa, and Asia, supporting GOOS objectives.</p>
+                        <div class="project-footer">
+                            <div class="project-links"><span class="project-tag">Project B</span></div>
+                            <a href="projects/fair-ocean-data.html" class="project-btn">Details <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NF-POGO TRAINING AND PERSONAL JOURNAL -->
+    <section class="section section-alt" id="scholar-journey">
+        <div class="section-header">
+            <span class="section-label">Beyond Research</span>
+            <h2 class="section-title">My NF-POGO Journey</h2>
+            <p class="section-subtitle">Learning, field experiences and life in Canada.</p>
+        </div>
+        <div class="section-body"><div class="projects-grid">
+                <article class="project-card">
+                    <div class="project-image">
+                        <!-- Replace the placeholder div with this image when ready:
+                        
+                        -->
+                        <img src="assets/images/nf-pogo-training/ng_pogo1.jpeg" alt="NF-POGO Centre of Excellence">
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">NF-POGO Centre of Excellence</h3>
+                        <p class="project-desc">Fieldwork, ocean observing instruments, technical training and lessons from my NF-POGO experience.</p>
+                        <div class="project-footer"><a class="project-btn" href="pages/nf-pogo-training.html">Explore <i class="fas fa-arrow-right"></i></a></div>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-image">
+                        <!-- Replace the placeholder div with this image when ready:
+                        <img src="assets/images/life-in-canada/cover.jpg" alt="Life in Canada — A Scholar’s Journal">
+                        -->
+                        <img src="assets/images/life-in-canada/pogo_3.jpeg" alt="Life in Canada — A Scholar’s Journal">
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Life in Canada</h3>
+                        <p class="project-desc">Stories, photographs and reflections on everyday life in Canada as an NF-POGO Scholar.</p>
+                        <div class="project-footer"><a class="project-btn" href="pages/life-in-canada.html">Explore <i class="fas fa-arrow-right"></i></a></div>
+                    </div>
+                </article>
+        </div></div>
     </section>
 
     <!-- ============================================================
@@ -826,12 +920,15 @@
                 <h4>Quick Links</h4>
                 <ul>
                     <li><a href="#about">About</a></li>
+                    <li><a href="#ongoing-projects">Ongoing Projects</a></li>
                     <li><a href="#research">Research</a></li>
                     <li><a href="#publications">Publications</a></li>
                     <li><a href="#skills">Skills</a></li>
                     <li><a href="#awards">Awards</a></li>
                     <li><a href="#tests">Tests</a></li>
                     <li><a href="projects/internship.html">Internship</a></li>
+                    <li><a href="pages/nf-pogo-training.html">NF-POGO Training</a></li>
+                    <li><a href="pages/life-in-canada.html">Life in Canada</a></li>
                 </ul>
             </div>
             <div class="footer-col">

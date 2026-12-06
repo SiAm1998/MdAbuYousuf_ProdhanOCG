@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Journal | Md Abu Yousuf Prodhan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        body { font-family: 'Inter', var(--font-body, sans-serif); }
+        .project-hero { background: linear-gradient(135deg, var(--primary, #123b58), #0d3b5c); color: white; padding: 8rem 2rem 4rem; }
+        .project-hero-container, .project-content, .project-nav { max-width: 900px; margin: auto; }
+        .project-hero h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); color: white; margin: 1rem 0; }
+        .project-hero .back-link { color: white; opacity: .85; }
+        .project-hero-meta { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+        .project-content { padding: 2.5rem 1rem; }
+        .project-section { margin-bottom: 2rem; }
+        .project-section h2 { color: var(--primary, #123b58); border-bottom: 2px solid var(--border, #ddd); padding-bottom: .6rem; margin-bottom: 1rem; }
+        .entry { border: 1px solid var(--border, #ddd); border-radius: 14px; padding: clamp(1rem, 3vw, 2rem); margin: 1.5rem 0; background: var(--bg, white); box-shadow: 0 3px 14px #00000008; scroll-margin-top: 100px; }
+        .entry[hidden], .entry [hidden] { display: none !important; }
+        .post-header { display: flex; gap: .8rem; align-items: center; margin-bottom: 1rem; }
+        .post-avatar { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; display: grid; place-items: center; background: var(--primary, #123b58); color: white; font-weight: 700; }
+        .entry-meta { color: var(--text-light, #64748b); font-size: .85rem; }
+        .entry h3 { color: var(--primary, #123b58); margin: .8rem 0; }
+        .entry p, .project-section p { line-height: 1.75; margin-bottom: .8rem; overflow-wrap: anywhere; }
+        .entry ul { padding-left: 1.5rem; }
+        .photo-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; margin: 1rem 0; }
+        .photo-grid figure, .post-media { margin: 0; min-width: 0; }
+        .photo-grid figure:only-child { grid-column: 1 / -1; }
+        .photo-grid img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 9px; }
+        .photo-grid figure:only-child img { aspect-ratio: auto; max-height: 650px; object-fit: contain; }
+        .figure-caption { text-align: center; color: var(--text-light, #64748b); font-size: .85rem; margin: .5rem 0; }
+        .post-media video { display: block; width: 100%; max-height: 600px; background: #111; border-radius: 9px; }
+        .post-media iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 9px; }
+        .entry blockquote { border-left: 3px solid var(--accent, #28789b); padding: .7rem 1rem; margin: 1rem 0; background: var(--bg-light, #f4f7fa); }
+        .post-links, .post-footer { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+        .post-footer { border-top: 1px solid var(--border, #ddd); padding-top: .8rem; font-size: .85rem; }
+        .entry a, .project-nav a { color: var(--primary, #123b58); text-decoration: underline; }
+        .project-nav { padding: 2rem 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--border, #ddd); }
+        @media(max-width: 480px) { .photo-grid { grid-template-columns: 1fr; } .project-hero { padding-inline: 1rem; } }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a class="nav-logo" href="../index.html">Welcome to Yousuf's Journal<span>academic portfolio</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#ongoing-projects">Ongoing Projects</a></li>
+                <li><a href="nf-pogo-training.html">NF-POGO Training</a></li>
+                <li><a href="life-in-canada.html" aria-current="page">Personal Journal</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-toggle" onclick="toggleMenu()" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+    <header class="project-hero">
+        <div class="project-hero-container">
+            <a class="back-link" href="../index.html#scholar-journey"><i class="fas fa-arrow-left"></i> Back to portfolio</a>
+            <h1>Welcome to Yousuf's Journal</h1>
+            <div class="project-hero-meta"><span><i class="fas fa-calendar"></i> 2026–2027</span><span><i class="fas fa-location-dot"></i> Canada</span></div>
+            <p>Stories, photographs and reflections from my time an NF-POGO Scholar.</p>
+        </div>
+    </header>
+    <main class="project-content">
+        <section class="project-section">
+            <h2>About this journal</h2>
+            <p>I'm a student from Bangladesh spending a year in Canada as an NF-POGO Scholar. This is where I'll keep track of it all: the people I meet, the places I visit, the food I try, and the small everyday things that make a new country start to feel familiar.</p>
+        </section>
+        <section class="project-section" id="journal">
+            <h2>Journal entries</h2>
+            <!-- EDITING GUIDE: Posts are hidden until you remove the hidden attribute from the article.
+                 Remove hidden from optional blocks only when their content is ready.
+                 Replace placeholder dates, paths and captions. Delete unused blocks if desired.
+                 Posts are arranged 10 to 01. Start with 01, then 02, etc.
+                 For post 11, copy a complete article above post 10 and give it a unique ID. -->
+            <p id="empty-journal">Stories and photographs will be added here as my journey continues.</p>
+
+            <!-- ============================================================
+                 POST 10: EDIT THIS POST INDEPENDENTLY
+                 ============================================================ -->
+            <article class="entry" id="post-10" hidden>
+                <header class="post-header">
+                    <div class="post-avatar" aria-hidden="true">YP</div>
+                    <div>
+                        <strong>Md Abu Yousuf Prodhan</strong>
+                        <div class="entry-meta"><time datetime="2026-12-05">5 December 2026</time> · Add location · Add category</div>
+                    </div>
+                </header>
+                <!-- TEXT: title is optional; remove it for a short status update. -->
+                <h3>Your story title</h3>
+                <p>Write your story here.</p>
+                <p hidden>Add another paragraph or reflection here.</p>
+
+                <!-- PHOTOS: remove hidden from the gallery and each figure you use. -->
+                <div class="photo-grid" hidden>
+                    <figure hidden>
+                        <a href="../assets/images/life-in-canada/post-10-01.jpg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/post-10-01.jpg" alt="Describe photograph 1" loading="lazy">
+                        </a>
+                        <figcaption class="figure-caption">Add caption and credit.</figcaption>
+                    </figure>
+                    <figure hidden>
+                        <a href="../assets/images/life-in-canada/post-10-02.jpg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/post-10-02.jpg" alt="Describe photograph 2" loading="lazy">
+                        </a>
+                        <figcaption class="figure-caption">Add caption and credit.</figcaption>
+                    </figure>
+                </div>
+
+                <!-- LOCAL VIDEO: remove hidden and replace the MP4 filename. -->
+                <figure class="post-media" hidden>
+                    <video controls playsinline preload="none" data-video="../assets/videos/life-in-canada/post-10.mp4">
+                        Your browser does not support HTML video.
+                    </video>
+                    <figcaption class="figure-caption">Add video caption.</figcaption>
+                </figure>
+
+                <!-- YOUTUBE: replace VIDEO_ID and remove hidden to enable. -->
+                <figure class="post-media" hidden>
+                    <iframe data-src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Video for post 10" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                    <figcaption class="figure-caption">Add video caption.</figcaption>
+                </figure>
+
+                <!-- OPTIONAL QUOTE, LIST AND LINKS -->
+                <blockquote hidden>Write a quotation or memorable thought here.</blockquote>
+                <ul hidden><li>Add a highlight.</li><li>Add another highlight.</li></ul>
+                <div class="post-links" hidden>
+                    <a href="https://example.com/" target="_blank" rel="noopener">Add external link</a>
+                    <a href="../assets/files/life-in-canada/post-10.pdf" download>Download attachment</a>
+                </div>
+                <footer class="post-footer">
+                    <a href="#post-10">Link to this post</a>
+                    <a href="#journal">Back to journal</a>
+                </footer>
+            </article>
+            <!-- END POST 10 -->
+
+            <!-- ============================================================
+                 POST 09: EDIT THIS POST INDEPENDENTLY
+                 ============================================================ -->
+            <article class="entry" id="post-09" hidden>
+                <header class="post-header">
+                    <div class="post-avatar" aria-hidden="true">YP</div>
+                    <div>
+                        <strong>Md Abu Yousuf Prodhan</strong>
+                        <div class="entry-meta"><time datetime="2026-12-05">5 December 2026</time> · Add location · Add category</div>
+                    </div>
+                </header>
+                <!-- TEXT: title is optional; remove it for a short status update. -->
+                <h3>Your story title</h3>
+                <p>Write your story here.</p>
+                <p hidden>Add another paragraph or reflection here.</p>
+
+                <!-- PHOTOS: remove hidden from the gallery and each figure you use. -->
+                <div class="photo-grid" hidden>
+                    <figure hidden>
+                        <a href="../assets/images/life-in-canada/post-09-01.jpg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/post-09-01.jpg" alt="Describe photograph 1" loading="lazy">
+                        </a>
+                        <figcaption class="figure-caption">Add caption and credit.</figcaption>
+                    </figure>
+                    <figure hidden>
+                        <a href="../assets/images/life-in-canada/post-09-02.jpg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/post-09-02.jpg" alt="Describe photograph 2" loading="lazy">
+                        </a>
+                        <figcaption class="figure-caption">Add caption and credit.</figcaption>
+                    </figure>
+                </div>
+
+                <!-- LOCAL VIDEO: remove hidden and replace the MP4 filename. -->
+                <figure class="post-media" hidden>
+                    <video controls playsinline preload="none" data-video="../assets/videos/life-in-canada/post-09.mp4">
+                        Your browser does not support HTML video.
+                    </video>
+                    <figcaption class="figure-caption">Add video caption.</figcaption>
+                </figure>
+
+                <!-- YOUTUBE: replace VIDEO_ID and remove hidden to enable. -->
+                <figure class="post-media" hidden>
+                    <iframe data-src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Video for post 09" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                    <figcaption class="figure-caption">Add video caption.</figcaption>
+                </figure>
+
+                <!-- OPTIONAL QUOTE, LIST AND LINKS -->
+                <blockquote hidden>Write a quotation or memorable thought here.</blockquote>
+                <ul hidden><li>Add a highlight.</li><li>Add another highlight.</li></ul>
+                <div class="post-links" hidden>
+                    <a href="https://example.com/" target="_blank" rel="noopener">Add external link</a>
+                    <a href="../assets/files/life-in-canada/post-09.pdf" download>Download attachment</a>
+                </div>
+                <footer class="post-footer">
+                    <a href="#post-09">Link to this post</a>
+                    <a href="#journal">Back to journal</a>
+                </footer>
+            </article>
+            <!-- END POST 09 -->
+
+            <!-- ============================================================
+                 POST 08: EDIT THIS POST INDEPENDENTLY
+                 ============================================================ -->
+            <article class="entry" id="post-08" hidden>
+                <header class="post-header">
+                    <div class="post-avatar" aria-hidden="true">YP</div>
+                    <div>
+                        <strong>Md Abu Yousuf Prodhan</strong>
+                        <div class="entry-meta"><time datetime="2026-12-05">5 December 2026</time> · Add location · Add category</div>
+                    </div>
+                </header>
+                <!-- TEXT: title is optional; remove it for a short status update. -->
+                <h3>Your story title</h3>
+                <p>Write your story here.</p>
+                <p hidden>Add another paragraph or reflection here.</p>
+
+                <!-- PHOTOS: remove hidden from the gallery and each figure you use. -->
+                <div class="photo-grid" hidden>
+                    <figure hidden>
+                        <a href="../assets/images/life-in-canada/post-08-01.jpg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/post-08-01.jpg" alt="Describe photograph 1" loading="lazy">
+                        </a>
+                        <figcaption class="figure-caption">Add caption and credit.</figcaption>
+                    </figure>
+                    <figure hidden>
+                        <a href="../assets/images/life-in-canada/post-08-02.jpg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/post-08-02.jpg" alt="Describe photograph 2" loading="lazy">
+                        </a>
+                        <figcaption class="figure-caption">Add caption and credit.</figcaption>
+                    </figure>
+                </div>
+
+                <!-- LOCAL VIDEO: remove hidden and replace the MP4 filename. -->
+                <figure class="post-media" hidden>
+                    <video controls playsinline preload="none" data-video="../assets/videos/life-in-canada/post-08.mp4">
+                        Your browser does not support HTML video.
+                    </video>
+                    <figcaption class="figure-caption">Add video caption.</figcaption>
+                </figure>
+
+                <!-- YOUTUBE: replace VIDEO_ID and remove hidden to enable. -->
+                <figure class="post-media" hidden>
+                    <iframe data-src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Video for post 08" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                    <figcaption class="figure-caption">Add video caption.</figcaption>
+                </figure>
+
+                <!-- OPTIONAL QUOTE, LIST AND LINKS -->
+                <blockquote hidden>Write a quotation or memorable thought here.</blockquote>
+                <ul hidden><li>Add a highlight.</li><li>Add another highlight.</li></ul>
+                <div class="post-links" hidden>
+                    <a href="https://example.com/" target="_blank" rel="noopener">Add external link</a>
+                    <a href="../assets/files/life-in-canada/post-08.pdf" download>Download attachment</a>
+                </div>
+                <footer class="post-footer">
+                    <a href="#post-08">Link to this post</a>
+                    <a href="#journal">Back to journal</a>
+                </footer>
+            </article>
+            <!-- END POST 08 -->
+
+            <!-- ============================================================
+                 POST 07: EDIT THIS POST INDEPENDENTLY
+                 ============================================================ -->
+            <article class="entry" id="post-07" hidden>
+                <header class="post-header">
+                    <div class="post-avatar" aria-hidden="true">YP</div>
+                    <div>
+                        <strong>Md Abu Yousuf Prodhan</strong>
+                        <div class="entry-meta"><time datetime="2026-12-05">5 December 2026</time> · Add location · Add category</div>
+                    </div>
+                </header>
+                <!-- TEXT: title is optional; remove it for a short status update. -->
+                <h3>Your story title</h3>
+                <p>Write your story here.</p>
+                <p hidden>Add another paragraph or reflection here.</p>
+
+                <!-- PHOTOS: remove hidden from the gallery and each figure you use. -->
+                <div class="photo-grid" hidden>
+                    <figure hidden>
+                        <a href="../assets/images/life-in-canada/post-07-01.jpg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/post-07-01.jpg" alt="Describe photograph 1" loading="lazy">
+                        </a>
+                        <figcaption class="figure-caption">Add caption and credit.</figcaption>
+                    </figure>
+                    <figure hidden>
+                        <a href="../assets/images/life-in-canada/post-07-02.jpg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/post-07-02.jpg" alt="Describe photograph 2" loading="lazy">
+                        </a>
+                        <figcaption class="figure-caption">Add caption and credit.</figcaption>
+                    </figure>
+                </div>
+
+                <!-- LOCAL VIDEO: remove hidden and replace the MP4 filename. -->
+                <figure class="post-media" hidden>
+                    <video controls playsinline preload="none" data-video="../assets/videos/life-in-canada/post-07.mp4">
+                        Your browser does not support HTML video.
+                    </video>
+                    <figcaption class="figure-caption">Add video caption.</figcaption>
+                </figure>
+
+                <!-- YOUTUBE: replace VIDEO_ID and remove hidden to enable. -->
+                <figure class="post-media" hidden>
+                    <iframe data-src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Video for post 07" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                    <figcaption class="figure-caption">Add video caption.</figcaption>
+                </figure>
+
+                <!-- OPTIONAL QUOTE, LIST AND LINKS -->
+                <blockquote hidden>Write a quotation or memorable thought here.</blockquote>
+                <ul hidden><li>Add a highlight.</li><li>Add another highlight.</li></ul>
+                <div class="post-links" hidden>
+                    <a href="https://example.com/" target="_blank" rel="noopener">Add external link</a>
+                    <a href="../assets/files/life-in-canada/post-07.pdf" download>Download attachment</a>
+                </div>
+                <footer class="post-footer">
+                    <a href="#post-07">Link to this post</a>
+                    <a href="#journal">Back to journal</a>
+                </footer>
+            </article>
+            <!-- END POST 07 -->
+
+            <!-- ============================================================
+                 POST 06: EDIT THIS POST INDEPENDENTLY
+                 ============================================================ -->
+            <article class="entry" id="post-06" hidden>
+                <header class="post-header">
+                    <div class="post-avatar" aria-hidden="true">YP</div>
+                    <div>
+                        <strong>Md Abu Yousuf Prodhan</strong>
+                        <div class="entry-meta"><time datetime="2026-12-05">5 December 2026</time> · Add location · Add category</div>
+                    </div>
+                </header>
+                <!-- TEXT: title is optional; remove it for a short status update. -->
+                <h3>Your story title</h3>
+                <p>Write your story here.</p>
+                <p hidden>Add another paragraph or reflection here.</p>
+
+                <!-- PHOTOS: remove hidden from the gallery and each figure you use. -->
+                <div class="photo-grid" hidden>
+                    <figure hidden>
+                        <a href="../assets/images/life-in-canada/post-06-01.jpg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/post-06-01.jpg" alt="Describe photograph 1" loading="lazy">
+                        </a>
+                        <figcaption class="figure-caption">Add caption and credit.</figcaption>
+                    </figure>
+                    <figure hidden>
+                        <a href="../assets/images/life-in-canada/post-06-02.jpg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/post-06-02.jpg" alt="Describe photograph 2" loading="lazy">
+                        </a>
+                        <figcaption class="figure-caption">Add caption and credit.</figcaption>
+                    </figure>
+                </div>
+
+                <!-- LOCAL VIDEO: remove hidden and replace the MP4 filename. -->
+                <figure class="post-media" hidden>
+                    <video controls playsinline preload="none" data-video="../assets/videos/life-in-canada/post-06.mp4">
+                        Your browser does not support HTML video.
+                    </video>
+                    <figcaption class="figure-caption">Add video caption.</figcaption>
+                </figure>
+
+                <!-- YOUTUBE: replace VIDEO_ID and remove hidden to enable. -->
+                <figure class="post-media" hidden>
+                    <iframe data-src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Video for post 06" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                    <figcaption class="figure-caption">Add video caption.</figcaption>
+                </figure>
+
+                <!-- OPTIONAL QUOTE, LIST AND LINKS -->
+                <blockquote hidden>Write a quotation or memorable thought here.</blockquote>
+                <ul hidden><li>Add a highlight.</li><li>Add another highlight.</li></ul>
+                <div class="post-links" hidden>
+                    <a href="https://example.com/" target="_blank" rel="noopener">Add external link</a>
+                    <a href="../assets/files/life-in-canada/post-06.pdf" download>Download attachment</a>
+                </div>
+                <footer class="post-footer">
+                    <a href="#post-06">Link to this post</a>
+                    <a href="#journal">Back to journal</a>
+                </footer>
+            </article>
+            <!-- END POST 06 -->
+
+            <!-- ============================================================
+                 POST 05: EDIT THIS POST INDEPENDENTLY
+                 ============================================================ -->
+            <article class="entry" id="post-05" hidden>
+                <header class="post-header">
+                    <div class="post-avatar" aria-hidden="true">YP</div>
+                    <div>
+                        <strong>Md Abu Yousuf Prodhan</strong>
+                        <div class="entry-meta"><time datetime="2026-12-05">5 December 2026</time> · Add location · Add category</div>
+                    </div>
+                </header>
+                <!-- TEXT: title is optional; remove it for a short status update. -->
+                <h3>Your story title</h3>
+                <p>Write your story here.</p>
+                <p hidden>Add another paragraph or reflection here.</p>
+
+                <!-- PHOTOS: remove hidden from the gallery and each figure you use. -->
+                <div class="photo-grid" hidden>
+                    <figure hidden>
+                        <a href="../assets/images/life-in-canada/post-05-01.jpg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/post-05-01.jpg" alt="Describe photograph 1" loading="lazy">
+                        </a>
+                        <figcaption class="figure-caption">Add caption and credit.</figcaption>
+                    </figure>
+                    <figure hidden>
+                        <a href="../assets/images/life-in-canada/post-05-02.jpg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/post-05-02.jpg" alt="Describe photograph 2" loading="lazy">
+                        </a>
+                        <figcaption class="figure-caption">Add caption and credit.</figcaption>
+                    </figure>
+                </div>
+
+                <!-- LOCAL VIDEO: remove hidden and replace the MP4 filename. -->
+                <figure class="post-media" hidden>
+                    <video controls playsinline preload="none" data-video="../assets/videos/life-in-canada/post-05.mp4">
+                        Your browser does not support HTML video.
+                    </video>
+                    <figcaption class="figure-caption">Add video caption.</figcaption>
+                </figure>
+
+                <!-- YOUTUBE: replace VIDEO_ID and remove hidden to enable. -->
+                <figure class="post-media" hidden>
+                    <iframe data-src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Video for post 05" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                    <figcaption class="figure-caption">Add video caption.</figcaption>
+                </figure>
+
+                <!-- OPTIONAL QUOTE, LIST AND LINKS -->
+                <blockquote hidden>Write a quotation or memorable thought here.</blockquote>
+                <ul hidden><li>Add a highlight.</li><li>Add another highlight.</li></ul>
+                <div class="post-links" hidden>
+                    <a href="https://example.com/" target="_blank" rel="noopener">Add external link</a>
+                    <a href="../assets/files/life-in-canada/post-05.pdf" download>Download attachment</a>
+                </div>
+                <footer class="post-footer">
+                    <a href="#post-05">Link to this post</a>
+                    <a href="#journal">Back to journal</a>
+                </footer>
+            </article>
+            <!-- END POST 05 -->
+
+            <!-- ============================================================
+                 POST 04: EDIT THIS POST INDEPENDENTLY
+                 ============================================================ -->
+            <article class="entry" id="post-04" hidden>
+                <header class="post-header">
+                    <div class="post-avatar" aria-hidden="true">YP</div>
+                    <div>
+                        <strong>Md Abu Yousuf Prodhan</strong>
+                        <div class="entry-meta"><time datetime="2026-12-05">5 December 2026</time> · Add location · Add category</div>
+                    </div>
+                </header>
+                <!-- TEXT: title is optional; remove it for a short status update. -->
+                <h3>Your story title</h3>
+                <p>Write your story here.</p>
+                <p hidden>Add another paragraph or reflection here.</p>
+
+                <!-- PHOTOS: remove hidden from the gallery and each figure you use. -->
+                <div class="photo-grid" hidden>
+                    <figure hidden>
+                        <a href="../assets/images/life-in-canada/post-04-01.jpg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/post-04-01.jpg" alt="Describe photograph 1" loading="lazy">
+                        </a>
+                        <figcaption class="figure-caption">Add caption and credit.</figcaption>
+                    </figure>
+                    <figure hidden>
+                        <a href="../assets/images/life-in-canada/post-04-02.jpg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/post-04-02.jpg" alt="Describe photograph 2" loading="lazy">
+                        </a>
+                        <figcaption class="figure-caption">Add caption and credit.</figcaption>
+                    </figure>
+                </div>
+
+                <!-- LOCAL VIDEO: remove hidden and replace the MP4 filename. -->
+                <figure class="post-media" hidden>
+                    <video controls playsinline preload="none" data-video="../assets/videos/life-in-canada/post-04.mp4">
+                        Your browser does not support HTML video.
+                    </video>
+                    <figcaption class="figure-caption">Add video caption.</figcaption>
+                </figure>
+
+                <!-- YOUTUBE: replace VIDEO_ID and remove hidden to enable. -->
+                <figure class="post-media" hidden>
+                    <iframe data-src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Video for post 04" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                    <figcaption class="figure-caption">Add video caption.</figcaption>
+                </figure>
+
+                <!-- OPTIONAL QUOTE, LIST AND LINKS -->
+                <blockquote hidden>Write a quotation or memorable thought here.</blockquote>
+                <ul hidden><li>Add a highlight.</li><li>Add another highlight.</li></ul>
+                <div class="post-links" hidden>
+                    <a href="https://example.com/" target="_blank" rel="noopener">Add external link</a>
+                    <a href="../assets/files/life-in-canada/post-04.pdf" download>Download attachment</a>
+                </div>
+                <footer class="post-footer">
+                    <a href="#post-04">Link to this post</a>
+                    <a href="#journal">Back to journal</a>
+                </footer>
+            </article>
+            <!-- END POST 04 -->
+
+            <!-- ============================================================
+                 POST 03: EDIT THIS POST INDEPENDENTLY
+                 ============================================================ -->
+            <article class="entry" id="post-03" hidden>
+                <header class="post-header">
+                    <div class="post-avatar" aria-hidden="true">YP</div>
+                    <div>
+                        <strong>Md Abu Yousuf Prodhan</strong>
+                        <div class="entry-meta"><time datetime="2026-12-05">5 December 2026</time> · Add location · Add category</div>
+                    </div>
+                </header>
+                <!-- TEXT: title is optional; remove it for a short status update. -->
+                <h3>Your story title</h3>
+                <p>Write your story here.</p>
+                <p hidden>Add another paragraph or reflection here.</p>
+
+                <!-- PHOTOS: remove hidden from the gallery and each figure you use. -->
+                <div class="photo-grid" hidden>
+                    <figure hidden>
+                        <a href="../assets/images/life-in-canada/post-03-01.jpg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/post-03-01.jpg" alt="Describe photograph 1" loading="lazy">
+                        </a>
+                        <figcaption class="figure-caption">Add caption and credit.</figcaption>
+                    </figure>
+                    <figure hidden>
+                        <a href="../assets/images/life-in-canada/post-03-02.jpg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/post-03-02.jpg" alt="Describe photograph 2" loading="lazy">
+                        </a>
+                        <figcaption class="figure-caption">Add caption and credit.</figcaption>
+                    </figure>
+                </div>
+
+                <!-- LOCAL VIDEO: remove hidden and replace the MP4 filename. -->
+                <figure class="post-media" hidden>
+                    <video controls playsinline preload="none" data-video="../assets/videos/life-in-canada/post-03.mp4">
+                        Your browser does not support HTML video.
+                    </video>
+                    <figcaption class="figure-caption">Add video caption.</figcaption>
+                </figure>
+
+                <!-- YOUTUBE: replace VIDEO_ID and remove hidden to enable. -->
+                <figure class="post-media" hidden>
+                    <iframe data-src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Video for post 03" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                    <figcaption class="figure-caption">Add video caption.</figcaption>
+                </figure>
+
+                <!-- OPTIONAL QUOTE, LIST AND LINKS -->
+                <blockquote hidden>Write a quotation or memorable thought here.</blockquote>
+                <ul hidden><li>Add a highlight.</li><li>Add another highlight.</li></ul>
+                <div class="post-links" hidden>
+                    <a href="https://example.com/" target="_blank" rel="noopener">Add external link</a>
+                    <a href="../assets/files/life-in-canada/post-03.pdf" download>Download attachment</a>
+                </div>
+                <footer class="post-footer">
+                    <a href="#post-03">Link to this post</a>
+                    <a href="#journal">Back to journal</a>
+                </footer>
+            </article>
+            <!-- END POST 03 -->
+
+            <!-- ============================================================
+                 POST 02: EDIT THIS POST INDEPENDENTLY
+                 ============================================================ -->
+            <article class="entry" id="post-02" hidden>
+                <header class="post-header">
+                    <div class="post-avatar" aria-hidden="true">YP</div>
+                    <div>
+                        <strong>Md Abu Yousuf Prodhan</strong>
+                        <div class="entry-meta"><time datetime="2026-12-05">5 December 2026</time> · Add location · Add category</div>
+                    </div>
+                </header>
+                <!-- TEXT: title is optional; remove it for a short status update. -->
+                <h3>Your story title</h3>
+                <p>Write your story here.</p>
+                <p hidden>Add another paragraph or reflection here.</p>
+
+                <!-- PHOTOS: remove hidden from the gallery and each figure you use. -->
+                <div class="photo-grid" hidden>
+                    <figure hidden>
+                        <a href="../assets/images/life-in-canada/post-02-01.jpg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/post-02-01.jpg" alt="Describe photograph 1" loading="lazy">
+                        </a>
+                        <figcaption class="figure-caption">Add caption and credit.</figcaption>
+                    </figure>
+                    <figure hidden>
+                        <a href="../assets/images/life-in-canada/post-02-02.jpg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/post-02-02.jpg" alt="Describe photograph 2" loading="lazy">
+                        </a>
+                        <figcaption class="figure-caption">Add caption and credit.</figcaption>
+                    </figure>
+                </div>
+
+                <!-- LOCAL VIDEO: remove hidden and replace the MP4 filename. -->
+                <figure class="post-media" hidden>
+                    <video controls playsinline preload="none" data-video="../assets/videos/life-in-canada/post-02.mp4">
+                        Your browser does not support HTML video.
+                    </video>
+                    <figcaption class="figure-caption">Add video caption.</figcaption>
+                </figure>
+
+                <!-- YOUTUBE: replace VIDEO_ID and remove hidden to enable. -->
+                <figure class="post-media" hidden>
+                    <iframe data-src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Video for post 02" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                    <figcaption class="figure-caption">Add video caption.</figcaption>
+                </figure>
+
+                <!-- OPTIONAL QUOTE, LIST AND LINKS -->
+                <blockquote hidden>Write a quotation or memorable thought here.</blockquote>
+                <ul hidden><li>Add a highlight.</li><li>Add another highlight.</li></ul>
+                <div class="post-links" hidden>
+                    <a href="https://example.com/" target="_blank" rel="noopener">Add external link</a>
+                    <a href="../assets/files/life-in-canada/post-02.pdf" download>Download attachment</a>
+                </div>
+                <footer class="post-footer">
+                    <a href="#post-02">Link to this post</a>
+                    <a href="#journal">Back to journal</a>
+                </footer>
+            </article>
+            <!-- END POST 02 -->
+
+            <!-- ============================================================
+                 POST 01: EDIT THIS POST INDEPENDENTLY
+                 ============================================================ -->
+            <article class="entry" id="post-01">
+                <header class="post-header">
+                    <div class="post-avatar" aria-hidden="true">YP</div>
+                    <div>
+                        <strong>Md Abu Yousuf Prodhan</strong>
+                        <div class="entry-meta"><time datetime="2026-12-05">5 December 2026</time> · St. John's, Newfoundland · Personal Life</div>
+                    </div>
+                </header>
+                <!-- TEXT: title is optional; remove it for a short status update. -->
+                <h3>Far from Home, Found a Family</h3>
+                <p>Leaving Bangladesh for Canada was the hardest goodbye I've had to say. I was excited, but excitement doesn't make it easier to leave your family at an airport.</p>
+                <p>I arrived in October 2026 with big plans and a lot of questions. New country, new food, new weather, and a very long way from home.</p>
+                <p>Then I met the other nine POGO scholars. We come from all over the world and speak different languages, but we all ended up here because of the ocean. I thought this would be a programme. It turned into something closer to a family.</p>
+                <p>We study together, cook and eat together, and laugh at things that probably aren't that funny. When someone has a rough week, the rest of us notice. I'll remember these small moments long after the programme ends.</p>
+                <p>I still miss my family in Bangladesh every day, and nothing replaces that. But having people here who make me feel like I belong has made it easier.</p>
+                <p>I came to Canada to learn about the ocean, grow as a researcher and pursue my dreams. What I did not expect was to find another place where I could feel at home.</p>
+                <p>Grateful for this journey, grateful for the people I have met, and grateful to be part of the POGO family.</p>
+
+                <!-- PHOTOS: remove hidden from the gallery and each figure you use. -->
+                <!-- Add more photos by copying a figure block below. -->
+                <div class="photo-grid">
+                    <figure>
+                        <a href="../assets/images/life-in-canada/pogo_1.jpeg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/pogo_1.jpeg" alt="POGO family photograph 1" loading="lazy">
+                        </a>
+                    </figure>
+                    <figure>
+                        <a href="../assets/images/life-in-canada/pogo_2.jpeg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/pogo_2.jpeg" alt="POGO family photograph 2" loading="lazy">
+                        </a>
+                    </figure>
+                    <figure>
+                        <a href="../assets/images/life-in-canada/pogo_3.jpeg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/pogo_3.jpeg" alt="POGO family photograph 3" loading="lazy">
+                        </a>
+                    </figure>
+                    <figure>
+                        <a href="../assets/images/life-in-canada/pogo_11.jpeg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/pogo_11.jpeg" alt="POGO family photograph 4" loading="lazy">
+                        </a>
+                    </figure>
+                    <figure>
+                        <a href="../assets/images/life-in-canada/pogo_8.jpeg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/pogo_8.jpeg" alt="POGO family photograph 4" loading="lazy">
+                        </a>
+                    </figure>
+                    <figure>
+                        <a href="../assets/images/life-in-canada/pogo_18.jpeg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/pogo_18.jpeg" alt="POGO family photograph 4" loading="lazy">
+                        </a>
+                    </figure>
+                    <figure>
+                        <a href="../assets/images/life-in-canada/pogo_19.jpeg" target="_blank" rel="noopener">
+                            <img src="../assets/images/life-in-canada/pogo_19.jpeg" alt="POGO family photograph 4" loading="lazy">
+                        </a>
+                    </figure>
+                </div>
+
+        
+
+                <!-- YOUTUBE: replace VIDEO_ID and remove hidden to enable. -->
+                <figure class="post-media" hidden>
+                    <iframe data-src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Video for post 01" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                    <figcaption class="figure-caption">Add video caption.</figcaption>
+                </figure>
+
+                <!-- OPTIONAL QUOTE, LIST AND LINKS -->
+                <blockquote hidden>Write a quotation or memorable thought here.</blockquote>
+                <ul hidden><li>Add a highlight.</li><li>Add another highlight.</li></ul>
+                <div class="post-links" hidden>
+                    <a href="https://example.com/" target="_blank" rel="noopener">Add external link</a>
+                    <a href="../assets/files/life-in-canada/post-01.pdf" download>Download attachment</a>
+                </div>
+                <footer class="post-footer">
+                    <a href="#post-01">Link to this post</a>
+                    <a href="#journal">Back to journal</a>
+                </footer>
+            </article>
+            <!-- END POST 01 -->
+
+        </section>
+    </main>
+    <div class="project-nav">
+        <a href="../index.html#scholar-journey">Back to portfolio</a>
+        <a href="nf-pogo-training.html">NF-POGO Training <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <footer class="footer"><div class="footer-bottom"><p>&copy; Md Abu Yousuf Prodhan. All rights reserved.</p></div></footer>
+    <script src="../assets/js/main.js"></script>
+    <script>
+        // Initialize only published posts and enabled video blocks.
+        document.querySelectorAll('.entry:not([hidden])').forEach(post => {
+            post.querySelectorAll('video[data-video], iframe[data-src]').forEach(media => {
+                if (media.closest('[hidden]')) return;
+                if (media.tagName === 'VIDEO') media.src = media.dataset.video;
+                else media.src = media.dataset.src;
+            });
+        });
+        document.getElementById('empty-journal').hidden = !!document.querySelector('.entry:not([hidden])');
+    </script>
+</body>
+</html>
